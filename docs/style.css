@@ -18,7 +18,7 @@ button.quiet, .chips button, td button { background:transparent; color:var(--ink
 .grid label input, .grid label select { color:var(--ink); font-size:16px; }
 fieldset { grid-column:1 / -1; border:1px solid var(--rule); border-radius:4px; margin:0; }
 legend { color:var(--muted); font-size:14px; }
-fieldset label { margin-right:16px; white-space:nowrap; }
+.grid fieldset label { display:inline-flex; flex-direction:row; align-items:center; gap:6px; margin:4px 16px 4px 0; color:var(--ink); font-size:16px; white-space:nowrap; }
 .grid > button { justify-self:start; }
 .error { grid-column:1 / -1; color:var(--ink); font-weight:700; margin:0; min-height:1em; }
 .chips { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
