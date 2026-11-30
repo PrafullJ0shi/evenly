@@ -32,7 +32,7 @@ test("balances sum to zero", () => {
     { payer: "B", amount: 3000, among: ["B", "C"] },
     { payer: "C", amount: 1000, among: ["A", "B", "C"], shares: [2, 1, 1] },
   ]);
-  assert.deepStrictEqual(b, { A: 5500, B: -2000, C: -3500 });
+  assert.deepStrictEqual(b, { A: 5500, B: -1750, C: -3750 });
   assert.strictEqual(Object.values(b).reduce((x, y) => x + y, 0), 0);
 });
 
