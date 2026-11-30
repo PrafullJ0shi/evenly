@@ -1,0 +1,84 @@
+[
+  {
+    "people": 4,
+    "groups": 2000,
+    "mean_greedy": 2.997,
+    "mean_exact": 2.997,
+    "groups_with_fewer_payments": 0,
+    "payments_saved": 0,
+    "mean_exact_ms": 0.004
+  },
+  {
+    "people": 6,
+    "groups": 2000,
+    "mean_greedy": 5,
+    "mean_exact": 4.999,
+    "groups_with_fewer_payments": 1,
+    "payments_saved": 1,
+    "mean_exact_ms": 0.005
+  },
+  {
+    "people": 8,
+    "groups": 2000,
+    "mean_greedy": 7,
+    "mean_exact": 7,
+    "groups_with_fewer_payments": 0,
+    "payments_saved": 0,
+    "mean_exact_ms": 0.009
+  },
+  {
+    "people": 10,
+    "groups": 2000,
+    "mean_greedy": 9,
+    "mean_exact": 8.999,
+    "groups_with_fewer_payments": 1,
+    "payments_saved": 1,
+    "mean_exact_ms": 0.025
+  },
+  {
+    "people": 12,
+    "groups": 2000,
+    "mean_greedy": 11,
+    "mean_exact": 10.996,
+    "groups_with_fewer_payments": 7,
+    "payments_saved": 7,
+    "mean_exact_ms": 0.075
+  }
+]
+[
+  {
+    "people": 4,
+    "groups": 2000,
+    "mean_greedy": 2.432,
+    "mean_exact": 2.432,
+    "groups_with_fewer_payments": 0
+  },
+  {
+    "people": 6,
+    "groups": 2000,
+    "mean_greedy": 3.688,
+    "mean_exact": 3.642,
+    "groups_with_fewer_payments": 94
+  },
+  {
+    "people": 8,
+    "groups": 2000,
+    "mean_greedy": 4.888,
+    "mean_exact": 4.801,
+    "groups_with_fewer_payments": 174
+  },
+  {
+    "people": 10,
+    "groups": 2000,
+    "mean_greedy": 6.04,
+    "mean_exact": 5.902,
+    "groups_with_fewer_payments": 271
+  },
+  {
+    "people": 12,
+    "groups": 2000,
+    "mean_greedy": 7.171,
+    "mean_exact": 6.982,
+    "groups_with_fewer_payments": 370
+  }
+]
