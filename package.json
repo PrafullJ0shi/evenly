@@ -4,11 +4,10 @@
   "description": "Split shared costs and settle them in the fewest payments. Runs in the browser.",
   "license": "MIT",
   "author": "Prafull Joshi <prafulljoshi92@gmail.com>",
-  "main": "src/evenly.js",
+  "main": "docs/evenly.js",
   "scripts": {
     "test": "node --test tests/",
     "bench": "node tests/bench.js",
-    "build": "node scripts/build.js",
     "start": "node scripts/serve.js"
   },
   "engines": { "node": ">=18" }
