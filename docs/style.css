@@ -1,0 +1,37 @@
+:root { --paper:#FAF9F6; --ink:#1B1D22; --muted:#5B606B; --rule:#DAD7CF; --accent:#2F6B4F; }
+@media (prefers-color-scheme: dark) { :root { --paper:#14161A; --ink:#ECEAE5; --muted:#A2A6AF; --rule:#2C2F36; --accent:#7FC4A0; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width:760px; margin:0 auto; padding:40px 16px 24px; }
+h1, h2 { font-family:"Gabarito", system-ui, sans-serif; font-weight:700; }
+h1 { font-size:44px; margin:0 0 8px; }
+h2 { font-size:22px; margin:40px 0 12px; border-top:1px solid var(--rule); padding-top:24px; }
+.muted { color:var(--muted); }
+input, select { font:inherit; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:4px; padding:6px 8px; }
+select option { color:#1B1D22; }
+button { font:inherit; cursor:pointer; border-radius:4px; border:0; background:var(--ink); color:var(--paper); padding:7px 14px; font-weight:700; }
+button.quiet, .chips button, td button { background:transparent; color:var(--ink); border:1px solid var(--rule); font-weight:400; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; align-items:end; }
+.grid label { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:14px; }
+.grid label input, .grid label select { color:var(--ink); font-size:16px; }
+fieldset { grid-column:1 / -1; border:1px solid var(--rule); border-radius:4px; margin:0; }
+legend { color:var(--muted); font-size:14px; }
+fieldset label { margin-right:16px; white-space:nowrap; }
+.grid > button { justify-self:start; }
+.error { grid-column:1 / -1; color:var(--ink); font-weight:700; margin:0; min-height:1em; }
+.chips { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.chips li { border:1px solid var(--rule); border-radius:4px; padding:2px 4px 2px 10px; }
+.chips button { padding:0 6px; margin-left:6px; }
+table { width:100%; border-collapse:collapse; margin-top:16px; font-variant-numeric:tabular-nums; }
+th { text-align:left; color:var(--muted); font-weight:400; font-size:14px; border-bottom:1px solid var(--rule); padding:6px 4px; }
+td { border-bottom:1px solid var(--rule); padding:6px 4px; }
+.num { text-align:right; }
+#payments { font-family:"Gabarito", system-ui, sans-serif; font-size:22px; padding-left:28px; }
+#payments li { margin:4px 0; }
+#payments .amt { color:var(--accent); font-variant-numeric:tabular-nums; }
+#payments .arrow { color:var(--accent); padding:0 6px; }
+footer { margin-top:40px; font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:16px; }
+a { color:inherit; }
+@media (max-width:600px) { .grid { grid-template-columns:1fr; } }

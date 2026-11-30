@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evenly: split shared costs, settle in the fewest payments</title>
+<meta name="description" content="Add who paid for what. evenly works out who owes whom and the fewest payments that settle it. No account, no server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>evenly</h1>
+    <p class="muted">Add who paid for what. evenly works out who owes whom and the fewest payments that settle it. Your group is saved in this browser and in the share link, nowhere else.</p>
+  </header>
+
+  <section>
+    <h2>People</h2>
+    <form id="addPerson" class="row">
+      <input id="personName" aria-label="Name" placeholder="Name" maxlength="30" required>
+      <button type="submit">Add person</button>
+      <select id="currency" aria-label="Currency">
+        <option value="₹">₹ rupee</option><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="">no symbol</option>
+      </select>
+    </form>
+    <ul id="people" class="chips"></ul>
+  </section>
+
+  <section>
+    <h2>Expenses</h2>
+    <form id="addExpense" class="grid">
+      <label>What <input id="exNote" placeholder="Dinner, cab, groceries" maxlength="60"></label>
+      <label>Amount <input id="exAmount" inputmode="decimal" placeholder="0.00" required></label>
+      <label>Paid by <select id="exPayer"></select></label>
+      <fieldset><legend>Split between</legend><div id="exAmong"></div></fieldset>
+      <button type="submit">Add expense</button>
+      <p id="exError" class="error" role="alert"></p>
+    </form>
+    <table id="expenses"><thead><tr><th>What</th><th>Paid by</th><th>Split</th><th class="num">Amount</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="result">
+    <h2>Settle up</h2>
+    <ol id="payments"></ol>
+    <p id="paymentNote" class="muted"></p>
+    <table id="balances"><thead><tr><th>Person</th><th class="num">Paid</th><th class="num">Share</th><th class="num">Balance</th></tr></thead><tbody></tbody></table>
+    <div class="row">
+      <button id="copyText" type="button">Copy as text</button>
+      <button id="copyLink" type="button">Copy share link</button>
+      <button id="example" type="button" class="quiet">Load an example</button>
+      <button id="clear" type="button" class="quiet">Start over</button>
+      <span id="copied" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+  <footer><a href="https://github.com/PrafullJ0shi/evenly">Source on GitHub</a> · MIT licence</footer>
+</main>
+<script src="evenly.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
