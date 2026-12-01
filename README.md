@@ -10,7 +10,10 @@
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2F6B4F">
   <img alt="Tests: 8 passed" src="https://img.shields.io/badge/node%20--test-8%20passed-2F6B4F">
   <a href="docs/RESULTS.md"><img alt="Exact up to 16 people" src="https://img.shields.io/badge/fewest%20payments-exact%20up%20to%2016-2F6B4F"></a>
+  <img alt="Static page, no account" src="https://img.shields.io/badge/static%20page-no%20account-2F6B4F">
 </p>
+
+# evenly: a bill splitter and expense sharing app that settles a group in the fewest payments
 
 **evenly** splits shared costs between flatmates, friends on a trip or a project team. Add
 who paid for what, and it shows each person's balance and the fewest payments that settle
@@ -80,12 +83,22 @@ a balance minus the largest number of groups that cancel out among themselves; a
 programme over subsets finds those groups exactly. Details and the proof sketch:
 [docs/METHOD.md](docs/METHOD.md).
 
+```mermaid
+flowchart LR
+  X["expenses:<br/>who paid, who shares"] --> B["balances<br/>in whole minor units"]
+  B --> D["subset search:<br/>most groups that cancel out"]
+  D --> P["fewest payments"]
+  B -.->|"more than 16 people"| G["largest-first fallback"]
+```
+
 ## Tests
 
 ```bash
 npm test         # 8 tests, including 400 groups checked against an exhaustive search
 npm run bench    # the numbers in docs/RESULTS.md
 ```
+
+Result on 1 December 2026: `npm test` 8 passed, 0 failed.
 
 ## Project layout
 
@@ -101,6 +114,20 @@ tests/                               node:test suite and benchmark
 
 [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Roadmap](docs/ROADMAP.md) ·
 [Changelog](CHANGELOG.md) · [Design notes](DESIGN.md)
+
+## Roadmap
+
+- Split by exact amounts and percentages, not only equally or by shares.
+- Mark a payment as done and keep a history.
+- Install as an app (PWA) so it works with no network after the first visit.
+
+Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Limits
+
+- The exact fewest-payments search covers up to 16 people with a non-zero balance; larger groups use the largest-first method.
+- One currency per group.
+- The group lives in one browser and in the share link; there is no sync between devices.
 
 ## Credits
 
